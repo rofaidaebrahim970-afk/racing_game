@@ -1,4 +1,4 @@
-package game.pkg2d;
+package gameplay;
 
 /**
  * Cone / rock / barrel. Disappears after being hit (consistent for all obstacles).

@@ -1,4 +1,4 @@
-package game.pkg2d;
+package gameplay;
 
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -16,7 +16,5 @@ public class Game2D extends Application {
         stage.show();
     }
 
-    public static void main(String[] args) {
-        launch(args);
-    }
+  
 }

@@ -1,4 +1,4 @@
-package game.pkg2d;
+package gameplay;
 
 public class Truck extends Vehicle {
 

@@ -1,6 +1,8 @@
+package gameplay;
 
-import game.pkg2d.Vehicle;
-import game.pkg2d.TrackObject;
+
+import gameplay.Vehicle;
+import gameplay.TrackObject;
 
 /**
  * Speed pad. Gives a temporary boost (default 2 seconds). Stays on the track.

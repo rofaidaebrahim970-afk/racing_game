@@ -1,4 +1,4 @@
-package game.pkg2d;
+package gameplay;
 
 /**
  * Bonus: oil spill. The vehicle loses steering control for a short time (default 1 second)

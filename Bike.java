@@ -1,5 +1,7 @@
+package gameplay;
 
-import game.pkg2d.Vehicle;
+
+import gameplay.Vehicle;
 
 public class Bike extends Vehicle {
 

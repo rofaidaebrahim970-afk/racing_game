@@ -1,4 +1,4 @@
-package game.pkg2d;
+package gameplay;
 
 /**
  * Base class for everything placed on the track (obstacles, boosts, oil spills).
