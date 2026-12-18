@@ -28,8 +28,10 @@ public class RaceScene {
 
     private static final double VEHICLE_W = 40;
     private static final double VEHICLE_H = 20;
-    private static final int TOTAL_LAPS = 3;
     private static final double LEGEND_H = 50;
+
+    private final int totalLaps;
+    private final Runnable onMenu;
 
     private final Track track = new Track();
     private final Vehicle[] vehicles;
@@ -56,8 +58,10 @@ public class RaceScene {
     private boolean raceOver = false;
     private double raceTime = 0;
 
-    public RaceScene(Vehicle p1, Vehicle p2) {
+    public RaceScene(Vehicle p1, Vehicle p2, int totalLaps, Runnable onMenu) {
         this.vehicles = new Vehicle[]{p1, p2};
+        this.totalLaps = totalLaps;
+        this.onMenu = onMenu;
         this.objectShapes = new Rectangle[track.getObjects().size()];
 
         buildTrack();
@@ -273,7 +277,7 @@ public class RaceScene {
             }
 
             // checkpoints + laps
-            if (track.updateProgress(v) && v.getLapCount() >= TOTAL_LAPS) {
+            if (track.updateProgress(v) && v.getLapCount() >= totalLaps) {
                 v.finishRace(raceTime);
                 finishRace(i);
                 return;
@@ -298,7 +302,7 @@ public class RaceScene {
 
             hud[i].setText(String.format("P%d  %s%nLap %d/%d%nSpeed %d",
                     i + 1, v.getName(),
-                    Math.min(v.getLapCount() + 1, TOTAL_LAPS), TOTAL_LAPS,
+                    Math.min(v.getLapCount() + 1, totalLaps), totalLaps,
                     (int) Math.abs(v.getSpeed())));
         }
         int k = 0;
@@ -336,12 +340,7 @@ public class RaceScene {
             resetRace();
             root.requestFocus();
         });
-        menu.setOnAction(e -> {
-            // for now: also restarts. Later this will switch to the selection scene.
-            root.getChildren().remove(overlay);
-            resetRace();
-            root.requestFocus();
-        });
+        menu.setOnAction(e -> onMenu.run());
 
         root.getChildren().add(overlay);
     }
